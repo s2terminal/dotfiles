@@ -1,2 +1,7 @@
-[tasks.hoge]
-run = "ls"
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+herdr = "latest"
+node = "lts"
+"npm:skills" = "latest"

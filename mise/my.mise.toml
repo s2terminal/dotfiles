@@ -5,3 +5,5 @@ minimum_release_age = "7d"
 herdr = "latest"
 node = "lts"
 "npm:skills" = "latest"
+"npm:@devcontainers/cli" = "latest"
+

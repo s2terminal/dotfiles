@@ -1,19 +1,5 @@
 {
   "autoUpdatesChannel": "stable",
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "command": "bash '/home/s2s/.claude/hooks/herdr-agent-state.sh' session",
-            "timeout": 10,
-            "type": "command"
-          }
-        ],
-        "matcher": "*"
-      }
-    ]
-  },
   "language": "Japanese",
   "sandbox": {
     "enabled": true
@@ -21,3 +7,4 @@
   "theme": "auto",
   "tui": "fullscreen"
 }
+

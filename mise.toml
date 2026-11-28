@@ -1,0 +1,44 @@
+# `mise bootstrap` でこのリポジトリの設定をホームディレクトリに配置する
+# 編集エントリのキーは「対象ファイルのパス/マーカーのid」
+
+[vars]
+dotfiles_dir = "{{ config_root }}"
+
+# bashrc
+[dotfiles."~/.bashrc/s2terminal-dotfiles"]
+block = ". {{ vars.dotfiles_dir }}/.bashrc"
+template = "tera"
+
+# SSH config
+# ファイル末尾に追記されてもHostブロックの中に入らないよう `Match all` で区切る
+[dotfiles."~/.ssh/config/s2terminal-dotfiles"]
+block = """
+Match all
+Include {{ vars.dotfiles_dir }}/.ssh/config"""
+template = "tera"
+comment = "#"
+
+# tmux.conf
+[dotfiles."~/.tmux.conf/s2terminal-dotfiles"]
+block = "source-file {{ vars.dotfiles_dir }}/.tmux.conf"
+template = "tera"
+
+# gitconfig
+[dotfiles."~/.gitconfig/s2terminal-dotfiles"]
+block = """
+[include]
+	path = {{ vars.dotfiles_dir }}/.gitconfig"""
+template = "tera"
+comment = "#"
+
+# mise
+# conf.dの1ファイルとして読み込まれるので、~/.config/mise/config.tomlと共存できる
+[dotfiles."~/.config/mise/conf.d/my-mise.toml"]
+source = "mise/my-mise.toml"
+mode = "symlink"
+
+# Claude Code
+# Claude Codeが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
+[dotfiles."~/.claude/settings.json/s2terminal-dotfiles"]
+source = "claude/my.settings.json"
+merge = true

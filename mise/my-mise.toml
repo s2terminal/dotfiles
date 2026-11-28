@@ -6,6 +6,9 @@ write_targets.tools = "~/.config/mise/conf.d/my-mise.toml"
 [tools]
 gh = "latest"
 herdr = "latest"
+jq = "latest"
 node = "lts"
+"npm:@ast-grep/cli" = "latest"
 "npm:skills" = "latest"
+uv = "latest"
 

@@ -1,0 +1,7 @@
+[ui]
+# 左のバーの「new」ボタンを誤クリックしても、名前の入力欄が開くだけにする（Escで取り消せる）
+prompt_new_workspace_name = true
+# Claudeの利用上限。Claude Codeのstatus lineが保存した値を表示する
+tab_bar_right = [
+  { type = "command", command = "~/.claude/rate-limits.sh", interval_seconds = 10, timeout_seconds = 2 },
+]

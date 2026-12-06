@@ -42,3 +42,19 @@ mode = "symlink"
 [dotfiles."~/.claude/settings.json/s2terminal-dotfiles"]
 source = "claude/my.settings.json"
 merge = true
+
+# Agent Skills
+# 自分のスキルは agent-skills/ から1つずつリンクする。`skills` コマンドで入れたスキルと共存できる
+# ~/.agents/skills はCodexやCursorなどAgent Skillsの標準に沿ったツール、~/.claude/skills はClaude Codeが読む
+[dotfiles."~/.agents/skills"]
+source = "agent-skills"
+mode = "symlink-each"
+
+[dotfiles."~/.claude/skills"]
+source = "agent-skills"
+mode = "symlink-each"
+
+# 他の人が公開しているスキルは `skills` コマンドで入れる
+# タスクは `mise bootstrap` のたびに実行されるので、冪等なコマンドだけを書く
+# [tasks.bootstrap]
+# run = "skills add vercel-labs/agent-skills --skill frontend-design -g -a claude-code -a codex -y"

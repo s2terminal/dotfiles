@@ -1,0 +1,6 @@
+# スキルが呼び出されるタイミングのeval
+# 結果がモデルによって変わるので、モデルを固定する。性能の低いモデルでも動く堅牢なスキルか確かめるため、haikuを使う
+# 呼び出しの有無だけを見るテストなので、スキルなしの比較実行（ablation）は省く
+[tasks.eval]
+description = "スキルのevalを実行する"
+run = "claude plugin eval . --model haiku --ablation none"

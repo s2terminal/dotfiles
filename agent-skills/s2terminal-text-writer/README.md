@@ -9,12 +9,14 @@ markdownファイルに限らず、PRの説明文、コミットメッセージ�
 - `no-trigger-` で始まるケース: スキルが呼び出されるべきでないプロンプト。このスキルが呼ばれなければ合格
 - ケース数が多いので、各ケースの実行回数は1回にしている
 
-リポジトリのルートで次のコマンドを実行する。
+このディレクトリで次のコマンドを実行する。
+実行するコマンドとオプションは [mise.toml](mise.toml) の `eval` タスクに書いてある。
 
 ```bash
-$ mise run skills:eval --model haiku s2terminal-text-writer --ablation none
+$ mise run eval
 ```
 
+- `--model haiku` は、性能の低いモデルでも期待どおりに呼び出されるかを確かめるために付ける
 - `--ablation none` は、スキルなしの比較実行を省くために付ける
     - 呼び出しの有無だけを見るテストなので、スキルなしで実行しても意味がないため
-- 片方だけ実行する場合は `--tag should-trigger` または `--tag should-not-trigger` を付ける
+- 片方だけ実行する場合は `mise run eval --tag should-trigger` または `mise run eval --tag should-not-trigger` とする

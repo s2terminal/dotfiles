@@ -18,12 +18,18 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 ## Agent Skills
 `mise bootstrap` を実行すると、各スキルが `~/.agents/skills` と `~/.claude/skills` にシンボリックリンクされる。
 
-`evals/` を持つスキルは、そのスキルのディレクトリで次のコマンドを実行するとテストできる。
-スキルあり・なしの両方で各テストケースを実行して採点し、結果を `evals/results/` に書き出す。
+`evals/` を持つスキルは、スキルのディレクトリにある `mise.toml` の `eval` タスクでテストできる。
+モデルや `claude plugin eval` のオプションはスキルごとにこのタスクで指定する。
+結果はスキルの `evals/results/` に書き出される。
 
 ```bash
-$ claude plugin eval .
+$ mise -C agent-skills/<スキルのディレクトリ名> run eval
 ```
+
+- 結果がモデルによって変わるので、各スキルの `eval` タスクではモデルを `--model haiku` で固定する
+    - 性能の低いモデルでも期待どおりに動く、堅牢なスキルであることを確かめるため
+- `mise run eval` の後ろに書いた引数は `claude plugin eval` に渡される
+    - 例: `--model sonnet` で別のモデルを試す、`--case <名前>` でケースを絞る
 
 ### セキュリティスキャン
 [skills.sh](https://skills.sh/audits) と同じ観点で、プロンプトインジェクション・データ持ち出し・危険なコードなどがないかを次のタスクで確認する。

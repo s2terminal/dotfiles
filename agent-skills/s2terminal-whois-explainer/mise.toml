@@ -1,0 +1,6 @@
+# スキルのeval
+# 結果がモデルによって変わるので、モデルを固定する。性能の低いモデルでも動く堅牢なスキルか確かめるため、haikuを使う
+# テストケースの files/ にある入力ファイルを作業ディレクトリにコピーするため、--scaffold を付ける
+[tasks.eval]
+description = "スキルのevalを実行する"
+run = "claude plugin eval . --model haiku --scaffold"

@@ -72,3 +72,4 @@ run = "uvx --from cisco-ai-skill-scanner skill-scanner scan-all agent-skills --r
 [tasks."skills:scan:snyk"]
 description = "agent-skills/ をSnyk Agent Scanでスキャンする（SNYK_TOKENが必要）"
 run = "uvx snyk-agent-scan agent-skills"
+

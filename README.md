@@ -18,6 +18,13 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 ## Agent Skills
 `mise bootstrap` を実行すると、各スキルが `~/.agents/skills` と `~/.claude/skills` にシンボリックリンクされる。
 
+`evals/` を持つスキルは、そのスキルのディレクトリで次のコマンドを実行するとテストできる。
+スキルあり・なしの両方で各テストケースを実行して採点し、結果を `evals/results/` に書き出す。
+
+```bash
+$ claude plugin eval .
+```
+
 ## miseで管理しないツール
 以下のツールはmiseで管理せず、OSのパッケージマネージャー（`apt` など）でインストールする。
 

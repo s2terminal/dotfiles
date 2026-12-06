@@ -22,7 +22,7 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 スキルあり・なしの両方で各テストケースを実行して採点し、結果をスキルの `evals/results/` に書き出す。
 
 ```bash
-$ mise run skills:eval <スキルのディレクトリ名>
+$ mise run skills:eval --model haiku <スキルのディレクトリ名>
 ```
 
 - 内部ではスキルのディレクトリで `claude plugin eval .` を実行する

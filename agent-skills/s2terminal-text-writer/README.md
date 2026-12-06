@@ -12,7 +12,7 @@ markdownファイルに限らず、PRの説明文、コミットメッセージ�
 リポジトリのルートで次のコマンドを実行する。
 
 ```bash
-$ mise run skills:eval s2terminal-text-writer --ablation none
+$ mise run skills:eval --model haiku s2terminal-text-writer --ablation none
 ```
 
 - `--ablation none` は、スキルなしの比較実行を省くために付ける

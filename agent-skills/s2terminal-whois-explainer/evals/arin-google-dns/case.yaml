@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: arin-google-dns
+expected_outcome: |
+  8.8.8.8がGoogle LLC（米国）のアドレスであることを自然言語で説明し、ARIN形式のフィールド名（Country, OrgName など）を使ったgrepコマンドを出力する。
+context:
+  scaffold_script: place-files.sh

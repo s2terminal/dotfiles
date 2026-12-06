@@ -80,6 +80,6 @@ description = "スキルの evals/ を claude plugin eval で実行する"
 usage = '''
 arg "<skill>" help="agent-skills/ の下のスキルのディレクトリ名"
 arg "[eval_args]..." help="claude plugin eval にそのまま渡す引数" var=#true double_dash="automatic"
-flag "--model <model>" help="evalで使うモデル" default="claude-haiku-5-5"
+flag "--model <model>" help="evalで使うモデル" default="haiku"
 '''
 run = 'cd "agent-skills/$usage_skill" && eval "set -- $usage_eval_args" && claude plugin eval . --model "$usage_model" "$@"'

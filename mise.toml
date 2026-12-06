@@ -47,6 +47,12 @@ mode = "symlink"
 source = "claude/my.settings.json"
 merge = true
 
+# herdr
+# herdrが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
+[dotfiles."~/.config/herdr/config.toml/s2terminal-dotfiles"]
+source = "herdr/my.config.toml"
+merge = true
+
 # Agent Skills
 # 自分のスキルは agent-skills/ から1つずつリンクする。`skills` コマンドで入れたスキルと共存できる
 # ~/.agents/skills はCodexやCursorなどAgent Skillsの標準に沿ったツール、~/.claude/skills はClaude Codeが読む

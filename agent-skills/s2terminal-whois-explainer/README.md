@@ -2,10 +2,10 @@
 IPアドレスのwhois結果を自然言語で説明し、国や組織を抽出するgrepコマンドを出力するスキル。
 
 ## テスト
-このディレクトリで次のコマンドを実行する。
+リポジトリのルートで次のコマンドを実行する。
 
 ```bash
-$ claude plugin eval . --scaffold
+$ mise run skills:eval s2terminal-whois-explainer --scaffold
 ```
 
 - `--scaffold` は、テストケースの `files/` にある入力ファイルを作業ディレクトリにコピーするために付ける

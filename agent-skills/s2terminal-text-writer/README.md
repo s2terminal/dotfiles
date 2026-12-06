@@ -8,10 +8,10 @@ markdownファイルに限らず、PRの説明文、コミットメッセージ�
 - `trigger-` で始まるケース: スキルが呼び出されるべきプロンプト。`Skill` ツールでこのスキルが1回以上呼ばれれば合格
 - `no-trigger-` で始まるケース: スキルが呼び出されるべきでないプロンプト。このスキルが呼ばれなければ合格
 
-このディレクトリで次のコマンドを実行する。
+リポジトリのルートで次のコマンドを実行する。
 
 ```bash
-$ claude plugin eval . --ablation none
+$ mise run skills:eval s2terminal-text-writer --ablation none
 ```
 
 - `--ablation none` は、スキルなしの比較実行を省くために付ける

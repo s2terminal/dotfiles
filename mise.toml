@@ -58,3 +58,14 @@ mode = "symlink-each"
 # タスクは `mise bootstrap` のたびに実行されるので、冪等なコマンドだけを書く
 # [tasks.bootstrap]
 # run = "skills add vercel-labs/agent-skills --skill frontend-design -g -a claude-code -a codex -y"
+
+# スキルのセキュリティスキャン
+# skills.sh は Gen Agent Trust Hub・Socket・Snyk の監査結果を掲載している。手元で動かせる公開ツールで同等のチェックをする
+# どちらも公開から7日以上経ったバージョンだけを使う（my-mise.toml の minimum_release_age に合わせる）
+[tasks."skills:scan"]
+description = "agent-skills/ をCisco Skill Scannerでスキャンする（APIキー不要）"
+run = "uvx --exclude-newer '7 days' --from cisco-ai-skill-scanner skill-scanner scan-all agent-skills --recursive --use-behavioral --format table --fail-on-severity medium"
+
+[tasks."skills:scan:snyk"]
+description = "agent-skills/ をSnyk Agent Scanでスキャンする（SNYK_TOKENが必要）"
+run = "uvx --exclude-newer '7 days' snyk-agent-scan agent-skills"

@@ -25,6 +25,14 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 $ claude plugin eval .
 ```
 
+### セキュリティスキャン
+[skills.sh](https://skills.sh/audits) と同じ観点で、プロンプトインジェクション・データ持ち出し・危険なコードなどがないかを次のタスクで確認する。
+
+- `mise run skills:scan`: [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) の静的解析と振る舞い解析を実行する。APIキーは不要で、MEDIUM以上の検出があると失敗する
+- `mise run skills:scan:snyk`: skills.sh の監査元の1つである [Snyk Agent Scan](https://github.com/snyk/agent-scan) を実行する。環境変数 `SNYK_TOKEN` に [Snykのアカウント](https://app.snyk.io/account) のAPIトークンを設定する必要がある
+
+skills.sh の残りの監査元であるGen Agent Trust HubとSocketには、スキルを手元でスキャンする公開ツールがない。
+
 ## miseで管理しないツール
 以下のツールはmiseで管理せず、OSのパッケージマネージャー（`apt` など）でインストールする。
 

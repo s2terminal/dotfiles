@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "markdown-writer",
-      "description": "LLMが解釈しやすいmarkdownを作成・添削する",
+      "description": "人間に読ませるテキストを誤読されにくい形で作成・添削する",
       "source": "./agent-skills",
       "strict": false,
       "skills": ["./s2terminal-markdown-writer"]

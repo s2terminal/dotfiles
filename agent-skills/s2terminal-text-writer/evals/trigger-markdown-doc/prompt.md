@@ -1,5 +1,6 @@
 ---
 tags: [trigger, should-trigger]
+runs: 1
 max_turns: 5
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

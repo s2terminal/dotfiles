@@ -9,11 +9,11 @@
   },
   "plugins": [
     {
-      "name": "markdown-writer",
+      "name": "text-writer",
       "description": "人間に読ませるテキストを誤読されにくい形で作成・添削する",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./s2terminal-markdown-writer"]
+      "skills": ["./s2terminal-text-writer"]
     },
     {
       "name": "python-inline-script",

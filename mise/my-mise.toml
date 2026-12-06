@@ -4,6 +4,7 @@ minimum_release_age = "7d"
 write_targets.tools = "~/.config/mise/conf.d/my-mise.toml"
 
 [tools]
+docker-compose = "latest"
 gh = "latest"
 herdr = "latest"
 jq = "latest"

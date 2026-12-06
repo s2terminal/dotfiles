@@ -15,6 +15,9 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 `git pull` で取り込んだ変更は、`~/.claude/settings.json` 以外はそのまま反映される。
 `~/.claude/settings.json` に反映するには、pullした後に `mise dotfiles apply` を再実行する。
 
+## Agent Skills
+`mise bootstrap` を実行すると、各スキルが `~/.agents/skills` と `~/.claude/skills` にシンボリックリンクされる。
+
 ## miseで管理しないツール
 以下のツールはmiseで管理せず、OSのパッケージマネージャー（`apt` など）でインストールする。
 

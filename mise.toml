@@ -47,6 +47,11 @@ mode = "symlink"
 source = "claude/my.settings.json"
 merge = true
 
+# Claudeの利用上限を表示するスクリプト。Claude Codeのstatus lineとherdrのタブバーから呼ぶ
+[dotfiles."~/.claude/rate-limits.sh"]
+source = "claude/rate-limits.sh"
+mode = "symlink"
+
 # herdr
 # herdrが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
 [dotfiles."~/.config/herdr/config.toml/s2terminal-dotfiles"]

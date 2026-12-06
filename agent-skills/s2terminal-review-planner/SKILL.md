@@ -1,7 +1,7 @@
 ---
-name: review-planner
+name: s2terminal-review-planner
 description: 'コードレビューする前に計画書を作成するスキルです。レビュー対象のdiff、またはGitの2つのrevisionを入力すると、コードレビューの計画書を作成します。'
-allowed-tools: Read Grep WebFetch WebSearch Skill(review-exec)
+allowed-tools: Read Grep WebFetch WebSearch Skill(s2terminal-review-exec)
 argument-hint: 'base_revision...target_revision'
 ---
 
@@ -124,5 +124,5 @@ A
 
 以上すべてが完了していれば、レビュー計画書のファイル名を出力する。
 
-### 6. review-execへの引き継ぎ
-作成したレビュー計画書のファイルパスを引数として、`review-exec`スキルを呼び出し、コードレビューの実行を引き継いで作業を終了する。
+### 6. s2terminal-review-execへの引き継ぎ
+作成したレビュー計画書のファイルパスを引数として、`s2terminal-review-exec`スキルを呼び出し、コードレビューの実行を引き継いで作業を終了する。

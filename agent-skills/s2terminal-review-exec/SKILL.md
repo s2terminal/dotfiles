@@ -1,6 +1,6 @@
 ---
-name: 'review-exec'
-description: 'review-plannerの計画に従ってコードレビューを実行するスキル'
+name: 's2terminal-review-exec'
+description: 's2terminal-review-plannerの計画に従ってコードレビューを実行するスキル'
 allowed-tools: Read Grep WebFetch WebSearch
 argument-hint: 'tmp/review-yyyymmdd-{ブランチ名}.md'
 ---

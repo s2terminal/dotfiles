@@ -13,35 +13,35 @@
       "description": "LLMが解釈しやすいmarkdownを作成・添削する",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./markdown-writer"]
+      "skills": ["./s2terminal-markdown-writer"]
     },
     {
       "name": "python-inline-script",
       "description": "PEP 723のinline script metadata形式でuvから起動できるPythonスクリプトを作成する",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./python-inline-script"]
+      "skills": ["./s2terminal-python-inline-script"]
     },
     {
       "name": "rebaser",
       "description": "git rebaseでブランチを最新化する",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./rebaser"]
+      "skills": ["./s2terminal-rebaser"]
     },
     {
       "name": "review",
       "description": "コードレビューの計画書を作成し、その計画に従ってレビューを実行する（review-planner / review-exec）",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./review-planner", "./review-exec"]
+      "skills": ["./s2terminal-review-planner", "./s2terminal-review-exec"]
     },
     {
       "name": "trinity-processor",
       "description": "ChatGPT、Gemini、Claudeに対して、同じ内容を調査させる",
       "source": "./agent-skills",
       "strict": false,
-      "skills": ["./trinity-processor"]
+      "skills": ["./s2terminal-trinity-processor"]
     }
   ]
 }

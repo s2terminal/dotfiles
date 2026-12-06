@@ -1,5 +1,5 @@
 ---
-name: python-inline-script
+name: s2terminal-python-inline-script
 description: 'Pythonのプログラムやスクリプトを新規作成するときに、通常のPythonプロジェクトかinline script metadata形式かを確認する。単一ファイル形式が選ばれた場合は、PEP 723の依存関係を埋め込み、uvで起動できるPythonスクリプトを作成する。既存のinline metadata scriptの修正にも使う。'
 ---
 

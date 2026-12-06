@@ -1,5 +1,5 @@
 ---
-name: trinity-processor
+name: s2terminal-trinity-processor
 description: 'ChatGPT、Gemini、Claudeに対して、同じ内容を調査させる'
 disable-model-invocation: true
 argument-hint: '質問内容'

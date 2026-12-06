@@ -1,5 +1,5 @@
 ---
-name: rebaser
+name: s2terminal-rebaser
 description: 'git rebaseでブランチを最新化する'
 allowed-tools: Read Write Edit Grep
 argument-hint: '<base-branch> <topic-branch>'

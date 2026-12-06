@@ -6,7 +6,12 @@ write_targets.tools = "~/.config/mise/conf.d/my-mise.toml"
 [tools]
 docker-compose = "latest"
 gh = "latest"
-herdr = "latest"
+# herdrのAgent Skillは、インストールしたバイナリに同梱の版を書き出す（minimum_release_ageが効き、バージョンも揃う）
+herdr = { version = "latest", postinstall = """
+for d in ~/.agents/skills/herdr ~/.claude/skills/herdr; do
+  mkdir -p "$d" && "$MISE_TOOL_INSTALL_PATH/herdr" --skill > "$d/SKILL.md"
+done
+""" }
 jq = "latest"
 node = "lts"
 "npm:@ast-grep/cli" = "latest"

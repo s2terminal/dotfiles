@@ -39,6 +39,17 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 
 skills.sh の残りの監査元であるGen Agent Trust HubとSocketには、スキルを手元でスキャンする公開ツールがない。
 
+## シェルスクリプトの静的解析
+シェルスクリプト（拡張子が `.sh` のファイルと `.bashrc`）は [ShellCheck](https://www.shellcheck.net/) で静的解析する。
+ShellCheckは `mise bootstrap` でこのリポジトリにだけインストールされる。
+
+```bash
+$ mise run lint
+```
+
+同じタスクをGitHub Actionsでもpushとプルリクエストのたびに実行する。
+`mise.toml` に埋め込んだスクリプト（`run` や `postinstall`）は対象外。
+
 ## miseで管理しないツール
 以下のツールはmiseで管理せず、OSのパッケージマネージャー（`apt` など）でインストールする。
 

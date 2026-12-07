@@ -1,6 +1,6 @@
 #!/bin/sh
 # Claudeの利用上限（5時間枠・週枠）を表示する
-#   rate-limits.sh save: Claude Codeのstatus lineから呼ぶ。標準入力のJSONから利用上限を保存する（Claude Codeの画面には何も表示しない）
+#   rate-limits.sh save: statusline.sh（Claude Codeのstatus line）から呼ぶ。標準入力のJSONから利用上限を保存する（Claude Codeの画面には何も表示しない）
 #   rate-limits.sh:      herdrのタブバーから呼ぶ。保存した値を表示する（jqがPATHになくても動くよう、shとdateだけを使う）
 #
 # 表示例: Claude 5h 36% ~03:20 · 7d 11%

@@ -42,11 +42,9 @@ skills.sh の残りの監査元であるGen Agent Trust HubとSocketには、ス
 ## miseで管理しないツール
 以下のツールはmiseで管理せず、OSのパッケージマネージャー（`apt` など）でインストールする。
 
-- `tree`: miseのレジストリに登録されていないため
+- `tree`, `bubblewrap`, `socat`: miseのレジストリに登録されておらず、バージョンを揃える必要もないため
 - `podman`: `conmon`・`crun`・`netavark`・`pasta`・`newuidmap`（setuid）や `/etc/containers` 以下の設定など、OS側のコンポーネントに依存するため
-- `bubblewrap`: ユーザー名前空間やsetuidを扱うOSレベルのツールであり、miseのレジストリにも登録されていないため
-- `socat`: miseのレジストリに登録されておらず、バージョンを揃える必要もないため
 - `tmux`: ターミナル起動直後に使うため、miseのactivate前にもPATHにある必要がある。また、`mise upgrade` でバージョンが変わると、起動中の古いtmuxサーバーにアタッチできなくなることがあるため
 
 ## ライセンス
-[MIT](LICENSE)
+[MIT](LICENSE).

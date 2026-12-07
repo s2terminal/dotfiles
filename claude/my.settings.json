@@ -1,8 +1,26 @@
 {
   "autoUpdatesChannel": "stable",
   "language": "Japanese",
+  "permissions": {
+    "allow": [
+      "Bash(whois *)"
+    ]
+  },
   "sandbox": {
-    "enabled": true
+    "enabled": true,
+    "excludedCommands": [
+      "whois *"
+    ],
+    "network": {
+      "allowedDomains": [
+        "rdap.org",
+        "rdap.arin.net",
+        "rdap.db.ripe.net",
+        "rdap.apnic.net",
+        "rdap.lacnic.net",
+        "rdap.afrinic.net"
+      ]
+    }
   },
   "statusLine": {
     "type": "command",

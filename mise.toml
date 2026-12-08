@@ -8,6 +8,10 @@ dotfiles_dir = "{{ config_root }}"
 [env]
 UV_EXCLUDE_NEWER = "7 days"
 
+# このリポジトリで使うツール。`mise bootstrap` とCIでインストールされる（ホームディレクトリには入らない）
+[tools]
+shellcheck = "latest"
+
 # bashrc
 [dotfiles."~/.bashrc/s2terminal-dotfiles"]
 block = ". {{ vars.dotfiles_dir }}/.bashrc"
@@ -90,3 +94,9 @@ run = "uvx --from cisco-ai-skill-scanner skill-scanner scan-all agent-skills --r
 description = "agent-skills/ をSnyk Agent Scanでスキャンする（SNYK_TOKENが必要）"
 run = "uvx snyk-agent-scan agent-skills"
 
+
+# シェルスクリプトの静的解析。CIでも実行する
+# 拡張子が .sh のファイルと .bashrc が対象（mise.tomlに埋め込んだスクリプトは対象外）
+[tasks.lint]
+description = "シェルスクリプトをShellCheckで静的解析する"
+run = "git ls-files -z '*.sh' .bashrc | xargs -0 shellcheck"

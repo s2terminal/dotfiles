@@ -14,5 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       # mise.tomlの[tools]にあるshellcheckをインストールする
-      - uses: jdx/mise-action@v4.3.0
+      - uses: jdx/mise-action@v5.4.0
       - run: mise run lint

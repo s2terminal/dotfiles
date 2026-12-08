@@ -1,6 +1,8 @@
 # `mise bootstrap` でこのリポジトリの設定をホームディレクトリに配置する
 # 編集エントリのキーは「対象ファイルのパス/マーカーのid」
 
+min_version = "2026.12.4"
+
 [vars]
 dotfiles_dir = "{{ config_root }}"
 
@@ -69,20 +71,42 @@ source = "herdr/my.config.toml"
 merge = true
 
 # Agent Skills
-# 自分のスキルは agent-skills/ から1つずつリンクする。`skills` コマンドで入れたスキルと共存できる
+# `[skills]` で宣言したスキルを、`mise bootstrap` のツールのインストール時に下の dirs へリンクする（auto_sync）
 # ~/.agents/skills はCodexやCursorなどAgent Skillsの標準に沿ったツール、~/.claude/skills はClaude Codeが読む
-[dotfiles."~/.agents/skills"]
-source = "agent-skills"
-mode = "symlink-each"
+# mise がリンクを管理するのは自分で作ったもの（各ディレクトリの .mise-skills.json に記録）だけなので、他の方法で入れたスキルと共存できる
+# `[skills]` はまだ実験的な機能で、mise 2026.12.4 以降が必要
+[settings]
+experimental = true
 
-[dotfiles."~/.claude/skills"]
-source = "agent-skills"
-mode = "symlink-each"
+[settings.skills]
+dirs = ["~/.agents/skills", "~/.claude/skills"]
+auto_sync = true
+prune = true
 
-# 他の人が公開しているスキルは `skills` コマンドで入れる
-# タスクは `mise bootstrap` のたびに実行されるので、冪等なコマンドだけを書く
-# [tasks.bootstrap]
-# run = "skills add vercel-labs/agent-skills --skill frontend-design -g -a claude-code -a codex -y"
+# 自分のスキルは agent-skills/ のディレクトリをそのままリンクする。スキルを追加したらここにエントリを足す
+[skills.s2terminal-python-inline-script]
+source = "path:agent-skills/s2terminal-python-inline-script"
+
+[skills.s2terminal-rebaser]
+source = "path:agent-skills/s2terminal-rebaser"
+
+[skills.s2terminal-review-exec]
+source = "path:agent-skills/s2terminal-review-exec"
+
+[skills.s2terminal-review-planner]
+source = "path:agent-skills/s2terminal-review-planner"
+
+[skills.s2terminal-text-writer]
+source = "path:agent-skills/s2terminal-text-writer"
+
+[skills.s2terminal-trinity-processor]
+source = "path:agent-skills/s2terminal-trinity-processor"
+
+[skills.s2terminal-whois-explainer]
+source = "path:agent-skills/s2terminal-whois-explainer"
+
+# 他の人が公開しているスキルは `mise skills add <GitHubのURL>` でここに追記する。mise.lock があれば取得したコミットが記録される
+# 例: mise skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 
 # スキルのセキュリティスキャン
 # skills.sh は Gen Agent Trust Hub・Socket・Snyk の監査結果を掲載している。手元で動かせる公開ツールで同等のチェックをする

@@ -16,7 +16,20 @@ dotfilesだけを適用する場合は `mise dotfiles apply` を実行する。
 `~/.claude/settings.json` に反映するには、pullした後に `mise dotfiles apply` を再実行する。
 
 ## Agent Skills
-`mise bootstrap` を実行すると、各スキルが `~/.agents/skills` と `~/.claude/skills` にシンボリックリンクされる。
+[mise.toml](mise.toml) の `[skills]` で宣言したスキルは、`mise bootstrap`（または `mise install`）を実行すると `~/.agents/skills` と `~/.claude/skills` にシンボリックリンクされる。
+mise 2026.12.4 以降が必要。
+
+- 自分のスキルは `agent-skills/` に置き、`[skills]` に `source = "path:agent-skills/<スキルのディレクトリ名>"` のエントリを足す
+- 他の人が公開しているスキルは `mise skills add <スキルのディレクトリのGitHub URL>` で `[skills]` に追記する
+- リンクだけを貼り直す場合は `mise skills sync` を実行する
+
+以前の `[dotfiles]` の `symlink-each` で作ったスキルのディレクトリが残っていると、mise はリンクを作らずにスキップする。
+移行するときは一度だけ次を実行して、古いディレクトリを消してからリンクを貼り直す。
+
+```bash
+$ rm -r ~/.agents/skills/s2terminal-* ~/.claude/skills/s2terminal-*
+$ mise skills sync
+```
 
 `evals/` を持つスキルは、スキルのディレクトリにある `mise.toml` の `eval` タスクでテストできる。
 モデルや `claude plugin eval` のオプションはスキルごとにこのタスクで指定する。

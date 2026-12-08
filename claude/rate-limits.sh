@@ -3,9 +3,9 @@
 #   rate-limits.sh save: statusline.sh（Claude Codeのstatus line）から呼ぶ。標準入力のJSONから利用上限を保存する（Claude Codeの画面には何も表示しない）
 #   rate-limits.sh:      herdrのタブバーから呼ぶ。保存した値を表示する（jqがPATHになくても動くよう、shとdateだけを使う）
 #
-# 表示例: Claude 5h 36% ~03:20 · 7d 11%
-#   5h 36% ~03:20 … 5時間枠を36%使用。03:20にリセットされる
-#   7d 11%        … 週枠（7日間）を11%使用
+# 表示例: Claude 5h: 36%(~03:20) 7d: 11%
+#   5h: 36%(~03:20) … 5時間枠を36%使用。03:20にリセットされる
+#   7d: 11%         … 週枠（7日間）を11%使用
 
 # -e: コマンドが失敗したらそこで止める。-u: 未定義の変数を使ったらエラーにする
 set -eu
@@ -45,18 +45,18 @@ IFS='|' read -r five_hour_percent five_hour_resets_at seven_day_percent seven_da
 now=$(date +%s)
 out=""
 
-# 5時間枠: 使用率があり、リセット時刻がまだ来ていなければ「5h 36% ~03:20」の形にする
+# 5時間枠: 使用率があり、リセット時刻がまだ来ていなければ「5h: 36%(~03:20)」の形にする
 #   ${変数%.*} は小数点以下を取り除く（数値の比較は整数でしかできないため）
 #   比較できない値（空など）のときのエラーは 2>/dev/null で捨て、表示しない扱いにする
 if [ -n "$five_hour_percent" ] && [ "${five_hour_resets_at%.*}" -gt "$now" ] 2>/dev/null; then
   # printf '%.0f' で使用率を四捨五入し、date -d @秒 でリセット時刻を時:分にする
-  out="5h $(printf '%.0f' "$five_hour_percent")% ~$(date -d "@${five_hour_resets_at%.*}" +%H:%M)"
+  out="5h: $(printf '%.0f' "$five_hour_percent")%(~$(date -d "@${five_hour_resets_at%.*}" +%H:%M))"
 fi
 
-# 週枠: 同じ条件で「7d 11%」の形にする
+# 週枠: 同じ条件で「7d: 11%」の形にする
 if [ -n "$seven_day_percent" ] && [ "${seven_day_resets_at%.*}" -gt "$now" ] 2>/dev/null; then
-  # ${out:+...} は、outが空でないときだけ「5時間枠の表示 · 」を前に付ける
-  out="${out:+$out · }7d $(printf '%.0f' "$seven_day_percent")%"
+  # ${out:+...} は、outが空でないときだけ「5時間枠の表示 」（末尾に空白）を前に付ける
+  out="${out:+$out }7d: $(printf '%.0f' "$seven_day_percent")%"
 fi
 
 # 表示するものがあれば先頭に「Claude」を付けて出力する

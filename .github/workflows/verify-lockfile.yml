@@ -1,0 +1,19 @@
+name: verify-lockfile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      # actions.lockがワークフローと一致し、ロックしたコミットが上流で検証できることを確かめる
+      - uses: github/gh-actions-lock@verify/v0.5.1

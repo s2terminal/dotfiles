@@ -31,6 +31,26 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 - `mise run eval` の後ろに書いた引数は `claude plugin eval` に渡される
     - 例: `--model sonnet` で別のモデルを試す、`--case <名前>` でケースを絞る
 
+#### サインインできない環境でevalを実行する
+evalはClaude Codeの認証情報でモデルを呼び出す。
+ブラウザでサインインできない環境（GitHub ActionsやClaude Codeのクラウド環境）では、長期トークンを環境変数 `CLAUDE_CODE_OAUTH_TOKEN` に設定する。
+このトークンはClaudeのサブスクリプションで認証するので、APIの従量課金ではなくプランの利用上限が消費される。
+
+1. 手元のサインインできるマシンで次のコマンドを実行し、ブラウザで承認する。1年間有効なトークンがターミナルに表示される（どこにも保存されない）
+
+    ```bash
+    $ claude setup-token
+    ```
+
+2. 表示されたトークンを、evalを実行する環境の環境変数 `CLAUDE_CODE_OAUTH_TOKEN` に設定する
+    - GitHub Actions: リポジトリのシークレット `CLAUDE_CODE_OAUTH_TOKEN` に登録する
+    - Claude Codeのクラウド環境: 環境の設定の「環境変数」に `CLAUDE_CODE_OAUTH_TOKEN=<トークン>` を追加する。設定後に始めたセッションでは `mise run eval` がそのまま動く
+
+GitHub Actionsでは、ワークフロー `skill-eval`（[.github/workflows/skill-eval.yml](.github/workflows/skill-eval.yml)）を手動で実行する。
+実行するときに、スキルのディレクトリ名と、`claude plugin eval` に追加で渡す引数を指定できる。
+スキルのディレクトリ名を空欄にすると、`mise.toml` を持つすべてのスキルを1つずつ実行する。
+モデルを呼び出すので、pushやプルリクエストでは実行しない。
+
 ### セキュリティスキャン
 [skills.sh](https://skills.sh/audits) と同じ観点で、プロンプトインジェクション・データ持ち出し・危険なコードなどがないかを次のタスクで確認する。
 

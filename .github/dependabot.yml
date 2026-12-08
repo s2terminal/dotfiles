@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # actionsを更新するとき、actions.lockも同じPRで更新される
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

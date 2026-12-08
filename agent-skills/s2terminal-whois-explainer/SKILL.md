@@ -6,6 +6,8 @@ argument-hint: 'IPアドレス'
 
 IPアドレスをwhoisで調べ、次の形式で回答してください。
 whoisの出力がファイルや貼り付けで渡された場合は、それを使ってください。
+whoisは `whois <IP>` だけで実行し、パイプやほかのコマンドとつなげないでください。Claude Codeのsandbox外で実行する設定（excludedCommands）は、つないだコマンドがすべて一致するときだけ効くため。
+whoisが失敗した場合は、`curl -sL https://rdap.org/ip/<IP>` でRDAPのJSONを取得して使ってください。
 
 ```markdown
 ## <IPアドレス> のwhois結果

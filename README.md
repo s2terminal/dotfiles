@@ -31,6 +31,8 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 - `mise run eval` の後ろに書いた引数は `claude plugin eval` に渡される
     - 例: `--model sonnet` で別のモデルを試す、`--case <名前>` でケースを絞る
 
+クラウド環境でevalを実行する手順は [docs/cloud-eval.md](docs/cloud-eval.md) にある。
+
 ### セキュリティスキャン
 [skills.sh](https://skills.sh/audits) と同じ観点で、プロンプトインジェクション・データ持ち出し・危険なコードなどがないかを次のタスクで確認する。
 

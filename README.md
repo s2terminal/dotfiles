@@ -31,9 +31,9 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 - `mise run eval` の後ろに書いた引数は `claude plugin eval` に渡される
     - 例: `--model sonnet` で別のモデルを試す、`--case <名前>` でケースを絞る
 
-#### サインインできない環境でevalを実行する
-evalはClaude Codeの認証情報でモデルを呼び出す。
-ブラウザでサインインできない環境（GitHub ActionsやClaude Codeのクラウド環境）では、長期トークンを環境変数 `CLAUDE_CODE_OAUTH_TOKEN` に設定する。
+#### クラウド環境でevalを実行する
+Claude Codeのクラウド環境の中では、Claude Codeにサインインしていないので、そのままでは `claude plugin eval` がモデルを呼び出せない。
+長期トークンを環境変数 `CLAUDE_CODE_OAUTH_TOKEN` に設定すると、`mise run eval` が動く。
 このトークンはClaudeのサブスクリプションで認証するので、APIの従量課金ではなくプランの利用上限が消費される。
 
 1. 手元のサインインできるマシンで次のコマンドを実行し、ブラウザで承認する。1年間有効なトークンがターミナルに表示される（どこにも保存されない）
@@ -42,14 +42,28 @@ evalはClaude Codeの認証情報でモデルを呼び出す。
     $ claude setup-token
     ```
 
-2. 表示されたトークンを、evalを実行する環境の環境変数 `CLAUDE_CODE_OAUTH_TOKEN` に設定する
-    - GitHub Actions: リポジトリのシークレット `CLAUDE_CODE_OAUTH_TOKEN` に登録する
-    - Claude Codeのクラウド環境: 環境の設定の「環境変数」に `CLAUDE_CODE_OAUTH_TOKEN=<トークン>` を追加する。設定後に始めたセッションでは `mise run eval` がそのまま動く
+2. クラウド環境の設定で、次の3つを設定する
+    - 環境変数 `CLAUDE_CODE_OAUTH_TOKEN`: 手順1で表示されたトークン
+    - 環境変数 `MISE_DISABLE_TOOLS=shellcheck`: クラウド環境からはshellcheckをダウンロードできず、`mise run` のたびにインストールに失敗するため
+    - セットアップスクリプト: miseをnpmでインストールし、このリポジトリの `mise.toml` を信頼する（mise.jdx.devとGitHub Releasesはクラウド環境のプロキシで拒否されるため、npmの `@jdxcode/mise` を使う）
 
-GitHub Actionsでは、ワークフロー `skill-eval`（[.github/workflows/skill-eval.yml](.github/workflows/skill-eval.yml)）を手動で実行する。
-実行するときに、スキルのディレクトリ名と、`claude plugin eval` に追加で渡す引数を指定できる。
-スキルのディレクトリ名を空欄にすると、`mise.toml` を持つすべてのスキルを1つずつ実行する。
-モデルを呼び出すので、pushやプルリクエストでは実行しない。
+        ```bash
+        if ! command -v mise >/dev/null; then
+          npm install -g @jdxcode/mise --before="$(date -u -d '7 days ago' +%F)"
+        fi
+        if [ -d dotfiles ]; then
+          for d in dotfiles dotfiles/agent-skills/*/; do
+            if [ -f "$d/mise.toml" ]; then mise trust -q "$d"; fi
+          done
+        fi
+        ```
+
+3. 新しいセッションを始めると、スキルのディレクトリで `mise run eval` が動く
+
+注意点は次のとおり。
+
+- 環境変数に設定したトークンは、そのクラウド環境で動くClaudeやコマンドからも読める。トークンが漏れると1年間サブスクリプションを使われるので、このリポジトリ専用のクラウド環境に設定する
+- `npm install` の `--before` で、公開から7日以上経ったmiseだけを入れる（my-mise.toml の `minimum_release_age` に合わせる）
 
 ### セキュリティスキャン
 [skills.sh](https://skills.sh/audits) と同じ観点で、プロンプトインジェクション・データ持ち出し・危険なコードなどがないかを次のタスクで確認する。

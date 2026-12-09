@@ -6,9 +6,6 @@ workflows:
     '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.4.0'
-    '.github/workflows/skill-eval.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.4.0'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'

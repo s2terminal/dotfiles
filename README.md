@@ -51,7 +51,7 @@ $ mise run container:build
 ```
 
 - `mise run container:build` の後ろに書いた引数は `podman build` に渡される
-    - 例: `--build-arg CLAUDE_CODE_VERSION=2.1.332` でClaude Codeのバージョンを固定する
+    - 例: `--no-cache` で、ツールを入れ直して最新のバージョンにする
 
 ### アプリケーションへのアタッチ
 1. [container/compose.override.yaml](container/compose.override.yaml) を、アプリケーションの `compose.yaml` と同じディレクトリにコピーする

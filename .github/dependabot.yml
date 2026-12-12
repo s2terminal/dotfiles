@@ -5,3 +5,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+
+  # container/Containerfile のベースイメージ（タグとdigest）
+  - package-ecosystem: docker
+    directory: /container
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

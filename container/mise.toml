@@ -1,0 +1,4 @@
+# 開発用コンテナでだけ使うツール。コンテナの ~/.config/mise/conf.d/container.toml にリンクして読み込む
+# minimum_release_age はホストと共通の mise/my-mise.toml の設定が効く
+[tools]
+claude = "latest"

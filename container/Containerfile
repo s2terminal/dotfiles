@@ -1,0 +1,58 @@
+# 開発用のサイドカーコンテナ。このリポジトリのdotfilesを適用し、Claude Codeを動かす
+# ビルドコンテキストはリポジトリのルート。`mise run container:build` でビルドする
+FROM docker.io/library/debian:trixie-slim
+
+# miseで管理しないツール（README.mdの「miseで管理しないツール」）と、コンテナで最低限必要なもの
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        bash-completion \
+        bubblewrap \
+        ca-certificates \
+        curl \
+        git \
+        less \
+        libatomic1 \
+        locales \
+        openssh-client \
+        procps \
+        socat \
+        tmux \
+        tree \
+        vim \
+    && sed -i 's/^# *ja_JP.UTF-8/ja_JP.UTF-8/' /etc/locale.gen \
+    && locale-gen \
+    && rm -rf /var/lib/apt/lists/*
+
+# rootless podmanの userns_mode: keep-id でホストのユーザーと対応づけるUID/GID
+ARG USERNAME=dev
+ARG UID=1000
+ARG GID=1000
+RUN groupadd --gid "${GID}" "${USERNAME}" \
+    && useradd --uid "${UID}" --gid "${GID}" --create-home --shell /bin/bash "${USERNAME}"
+
+USER ${USERNAME}
+WORKDIR /home/${USERNAME}
+ENV PATH=/home/${USERNAME}/.local/bin:/home/${USERNAME}/.local/share/mise/shims:${PATH}
+
+# mise.runのインストーラーは MISE_VERSION でバージョンを固定できる
+ARG MISE_VERSION=v2026.11.14
+RUN curl --fail --silent --show-error --location https://mise.run | MISE_VERSION="${MISE_VERSION}" sh
+
+# stableチャンネルはlatestより約1週間遅れてリリースされる。バージョン番号を指定して固定もできる
+ARG CLAUDE_CODE_VERSION=stable
+RUN curl --fail --silent --show-error --location https://claude.ai/install.sh | bash -s "${CLAUDE_CODE_VERSION}"
+
+COPY --chown=${USERNAME}:${USERNAME} . /home/${USERNAME}/dotfiles
+RUN cd ~/dotfiles \
+    && mise trust \
+    && mise bootstrap --yes
+
+# ホストと見分けがつくようにPS1を変える設定を、dotfilesの.bashrcの後に読み込む
+RUN echo '. ~/dotfiles/container/.bashrc' >> ~/.bashrc
+
+# .claude.json を ~/.claude の中に置かせ、~/.claude をボリュームにすればClaude Codeの状態がすべて残るようにする
+ENV CLAUDE_CONFIG_DIR=/home/${USERNAME}/.claude
+
+WORKDIR /workspace
+ENTRYPOINT ["/home/dev/dotfiles/container/entrypoint.sh"]
+CMD ["sleep", "infinity"]

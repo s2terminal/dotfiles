@@ -39,8 +39,35 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 
 skills.sh の残りの監査元であるGen Agent Trust HubとSocketには、スキルを手元でスキャンする公開ツールがない。
 
+## 開発用コンテナ
+[container/Containerfile](container/Containerfile) は、このリポジトリのdotfilesを適用してClaude Codeを動かす、自分用の開発コンテナである。
+
+### イメージのビルド
+次のmiseタスクで、イメージ `s2terminal-container` をビルドする。
+ビルド時点のリポジトリの内容がイメージにコピーされるので、dotfilesを更新したら再ビルドする。
+
+```bash
+$ mise run container:build
+```
+
+- `mise run container:build` の後ろに書いた引数は `podman build` に渡される
+    - 例: `--build-arg CLAUDE_CODE_VERSION=2.1.332` でClaude Codeのバージョンを固定する
+
+### アプリケーションへのアタッチ
+1. [container/compose.override.yaml](container/compose.override.yaml) を、アプリケーションの `compose.yaml` と同じディレクトリにコピーする
+2. `compose.override.yaml` の `app` を、アプリケーションのサービス名に置き換える
+3. `compose.override.yaml` をコミットしないようignoreする
+4. アプリケーションのディレクトリで、次のコマンドでコンテナを起動して入る
+
+```bash
+$ podman compose up
+$ podman compose exec container bash
+```
+
+状態を消すには `podman compose down --volumes` を実行する。
+
 ## シェルスクリプトの静的解析
-シェルスクリプト（拡張子が `.sh` のファイルと `.bashrc`）は [ShellCheck](https://www.shellcheck.net/) で静的解析する。
+シェルスクリプト（拡張子が `.sh` と `.bashrc` のファイル）は [ShellCheck](https://www.shellcheck.net/) で静的解析する。
 ShellCheckは `mise bootstrap` でこのリポジトリにだけインストールされる。
 
 ```bash

@@ -1,0 +1,24 @@
+# アプリケーションのcompose.yamlと同じディレクトリに置くサンプル
+# `app` はアプリケーションのサービス名に置き換える
+services:
+  container:
+    image: localhost/s2terminal-container:latest
+    # appのネットワーク名前空間に入り、localhostでappのポートにアクセスする
+    network_mode: service:app
+    depends_on:
+      - app
+    # コンテナ内のdevユーザー（UID 1000）をホストのユーザーに対応づけ、作ったファイルの所有者をホストのユーザーにする
+    userns_mode: keep-id
+    volumes:
+      - .:/workspace
+      # Claude Codeのログイン情報・初回設定・会話履歴を、コンテナを作り直しても残す（ホストの ~/.claude とは共有しない）
+      - claude-config:/home/dev/.claude
+    environment:
+      CONTAINER_PROJECT: ${COMPOSE_PROJECT_NAME:-app}
+    init: true
+    tty: true
+    stdin_open: true
+
+volumes:
+  # プロジェクトごとに作られる（名前は「プロジェクト名_claude-config」）
+  claude-config:

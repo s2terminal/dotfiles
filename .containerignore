@@ -1,0 +1,6 @@
+.git
+.claude/
+.idea/
+.vscode/
+tmp/
+agent-skills/*/evals/results/

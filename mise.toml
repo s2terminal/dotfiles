@@ -96,7 +96,14 @@ run = "uvx snyk-agent-scan agent-skills"
 
 
 # シェルスクリプトの静的解析。CIでも実行する
-# 拡張子が .sh のファイルと .bashrc が対象（mise.tomlに埋め込んだスクリプトは対象外）
+# 拡張子が .sh と .bashrc のファイルが対象（mise.tomlに埋め込んだスクリプトは対象外）
 [tasks.lint]
 description = "シェルスクリプトをShellCheckで静的解析する"
-run = "git ls-files -z '*.sh' .bashrc | xargs -0 shellcheck"
+run = "git ls-files -z '*.sh' '*.bashrc' | xargs -0 shellcheck"
+
+# 開発用コンテナのイメージをビルドする。ホストのUID/GIDをコンテナのdevユーザーに合わせる
+# `mise run container:build` の後ろに書いた引数は podman build に渡される
+[tasks."container:build"]
+description = "開発用コンテナのイメージ s2terminal-container をビルドする"
+dir = "{{ config_root }}"
+run = 'podman build --tag s2terminal-container --file container/Containerfile --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" .'

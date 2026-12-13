@@ -1,6 +1,8 @@
 # スキルのeval
 # 結果がモデルによって変わるので、モデルを固定する。性能の低いモデルでも動く堅牢なスキルか確かめるため、haikuを使う
 # テストケースの files/ にある入力ファイルを作業ディレクトリにコピーするため、--scaffold を付ける
+# 自分のスキルなので --trust-plugin で初回の信頼確認を省く。クラウド環境のClaude Codeは対話できず、確認に答えられないため
 [tasks.eval]
 description = "スキルのevalを実行する"
-run = "claude plugin eval . --model haiku --scaffold"
+# クラウド環境は CLAUDE_CODE_OAUTH_TOKEN をセッションに渡さないので、CCTOKEN に入れたトークンを渡し直す（docs/cloud-eval.md）
+run = 'if [ -n "${CCTOKEN:-}" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$CCTOKEN"; fi; claude plugin eval . --trust-plugin --model haiku --scaffold'

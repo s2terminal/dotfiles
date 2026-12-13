@@ -1,6 +1,8 @@
 # スキルが呼び出されるタイミングのeval
 # 結果がモデルによって変わるので、モデルを固定する。性能の低いモデルでも動く堅牢なスキルか確かめるため、haikuを使う
 # 呼び出しの有無だけを見るテストなので、スキルなしの比較実行（ablation）は省く
+# 自分のスキルなので --trust-plugin で初回の信頼確認を省く。クラウド環境のClaude Codeは対話できず、確認に答えられないため
 [tasks.eval]
 description = "スキルのevalを実行する"
-run = "claude plugin eval . --model haiku --ablation none"
+# クラウド環境は CLAUDE_CODE_OAUTH_TOKEN をセッションに渡さないので、CCTOKEN に入れたトークンを渡し直す（docs/cloud-eval.md）
+run = 'if [ -n "${CCTOKEN:-}" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$CCTOKEN"; fi; claude plugin eval . --trust-plugin --model haiku --ablation none'

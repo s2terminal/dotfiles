@@ -17,6 +17,8 @@ $ mise run eval
 ```
 
 - `--model haiku` は、性能の低いモデルでも期待どおりに呼び出されるかを確かめるために付ける
+- `--trust-plugin` は、初回の信頼確認を省くために付ける
+    - クラウド環境のClaude Codeは対話できず、確認に答えられないため
 - `--ablation none` は、スキルなしの比較実行を省くために付ける
     - 呼び出しの有無だけを見るテストなので、スキルなしで実行しても意味がないため
 - 片方だけ実行する場合は `mise run eval --tag should-trigger` または `mise run eval --tag should-not-trigger` とする

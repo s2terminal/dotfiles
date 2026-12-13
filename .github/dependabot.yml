@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # リリースから7日経ったバージョンだけを提案する（miseのminimum_release_ageと揃える）
+    cooldown:
+      default-days: 7
 
   # container/Containerfile のベースイメージ（タグとdigest）
   - package-ecosystem: docker

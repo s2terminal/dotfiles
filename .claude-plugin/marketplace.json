@@ -42,6 +42,20 @@
       "source": "./agent-skills",
       "strict": false,
       "skills": ["./s2terminal-trinity-processor"]
+    },
+    {
+      "name": "coding",
+      "description": "あらゆる言語のファイルで、プログラムを作成したりシェル操作を行う時のガイドライン",
+      "source": "./agent-skills",
+      "strict": false,
+      "skills": ["./s2terminal-coding"]
+    },
+    {
+      "name": "whois-explainer",
+      "description": "IPアドレスをwhoisで調べ、どの国のどの組織のアドレスかを説明し、国・組織などを抽出するgrepコマンドも出力する",
+      "source": "./agent-skills",
+      "strict": false,
+      "skills": ["./s2terminal-whois-explainer"]
     }
   ]
 }

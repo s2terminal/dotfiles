@@ -1,4 +1,11 @@
-# 開発用コンテナでだけ使うツール。コンテナの ~/.config/mise/conf.d/container.toml にリンクして読み込む
+# 開発用コンテナでだけ使う設定。コンテナの ~/.config/mise/conf.d/container.toml にリンクして読み込む
 # minimum_release_age はホストと共通の mise/my-mise.toml の設定が効く
 [tools]
 claude = "latest"
+
+# Claude Codeのコンテナ用の設定。ホストと共通の claude/my.settings.json の上にキーを足す
+# 非特権コンテナではbubblewrapが /proc をマウントできずsandboxが起動しないので、enableWeakerNestedSandbox を有効にする
+# conf.d から読むと source の相対パスがリンクの置き場所基準になるので、コンテナ内の絶対パスで指定する
+[dotfiles."~/.claude/settings.json/s2terminal-container"]
+source = "~/dotfiles/container/claude.settings.json"
+merge = true

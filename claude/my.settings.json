@@ -4,10 +4,14 @@
   "permissions": {
     "allow": [
       "Bash(whois *)"
-    ]
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true
   },
   "sandbox": {
     "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
     "excludedCommands": [
       "whois *"
     ],

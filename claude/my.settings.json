@@ -4,10 +4,17 @@
   "permissions": {
     "allow": [
       "Bash(whois *)"
-    ]
+    ],
+    "additionalDirectories": [
+      "/tmp/claude-1000"
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true
   },
   "sandbox": {
     "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
     "excludedCommands": [
       "whois *"
     ],
@@ -27,5 +34,18 @@
     "command": "~/.claude/statusline.sh"
   },
   "theme": "auto",
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/deny-runtime-path.sh"
+          }
+        ]
+      }
+    ]
+  }
 }

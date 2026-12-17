@@ -62,6 +62,11 @@ mode = "symlink"
 source = "claude/rate-limits.sh"
 mode = "symlink"
 
+# Claude CodeのPermissionRequest hook。変数展開やコマンド置換を含むBashコマンドの確認ダイアログを却下し、Claudeに書き直させる
+[dotfiles."~/.claude/deny-runtime-path.sh"]
+source = "claude/deny-runtime-path.sh"
+mode = "symlink"
+
 # herdr
 # herdrが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
 [dotfiles."~/.config/herdr/config.toml/s2terminal-dotfiles"]

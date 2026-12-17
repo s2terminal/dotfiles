@@ -5,6 +5,9 @@
     "allow": [
       "Bash(whois *)"
     ],
+    "additionalDirectories": [
+      "/tmp/claude-1000"
+    ],
     "blockReadsOutsideWorkingDirectories": true,
     "blockWritesOutsideWorkingDirectories": true
   },

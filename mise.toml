@@ -49,6 +49,8 @@ mode = "symlink"
 # Claude Codeが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
 # whoisはTCP 43番ポートを直接使い、sandboxのプロキシを通らないため excludedCommands でsandbox外で実行する。curlで使うRDAPのドメインは allowedDomains で許可する
 # Claude Codeは一時ファイルを $TMPDIR（/tmp/claude-<UID>）に置くが、blockReadsOutsideWorkingDirectories で確認ダイアログが出るため additionalDirectories に加える。UIDはホストもコンテナ（container/Containerfile）も1000
+# blockReadsOutsideWorkingDirectories はsandbox内からホームディレクトリも読めなくし、miseで入れたツールが見つからなくなるため、miseの本体・ツール・設定・trust情報を sandbox.filesystem.allowRead で読み取りだけ許可する
+#   additionalDirectories にしないのは、PATHのディレクトリを書き込み可能にすると、sandbox外で実行されるツールを仕込めてしまうため
 [dotfiles."~/.claude/settings.json/s2terminal-dotfiles"]
 source = "claude/my.settings.json"
 merge = true

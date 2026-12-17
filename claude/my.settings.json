@@ -27,6 +27,14 @@
         "rdap.lacnic.net",
         "rdap.afrinic.net"
       ]
+    },
+    "filesystem": {
+      "allowRead": [
+        "~/.local/bin/mise",
+        "~/.local/share/mise",
+        "~/.config/mise",
+        "~/.local/state/mise"
+      ]
     }
   },
   "statusLine": {

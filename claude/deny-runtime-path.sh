@@ -7,6 +7,12 @@
 #
 # シングルクォートの中身は展開されないので、取り除いてから判定する
 # 判定は近似で、見逃した場合は通常どおりダイアログが出る
+#
+# 許可や却下を決めるのは、stdoutに出すJSONの hookSpecificOutput.decision.behavior だけで、終了コードは判断として読まれない
+#   何も出力せずにexit 0すると、hookは判断しなかった扱いになり、通常どおり確認ダイアログが出る
+#   このスクリプトは "allow" を出さないので、止めるべき操作を確認なしで通すことはない
+#   jqが無いなどでコマンドを読み取れないときも、判定に一致せずexit 0になり、ダイアログが出る
+#   出典: https://code.claude.com/docs/en/hooks （PermissionRequest の節と、終了コードの表）
 
 command=$(jq -r '.tool_input.command // empty')
 

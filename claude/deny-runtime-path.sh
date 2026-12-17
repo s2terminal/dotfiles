@@ -1,7 +1,10 @@
 #!/bin/sh
 # Claude CodeのPermissionRequest hook。確認ダイアログが出る直前に呼ばれる
-#   Bashコマンドに変数展開やコマンド置換（$VAR、${VAR}、$(...)、`...`）、glob（* と ?）が含まれていたら、
-#   ダイアログを出さずに却下し、リテラルで書き直すかGrep・Globツールを使うようClaudeに伝える
+#   Bashコマンドに次のどれかが含まれていたら、ダイアログを出さずに却下し、書き直すようClaudeに伝える
+#     変数展開やコマンド置換（$VAR、${VAR}、$(...)、`...`）
+#     glob（* と ?）
+#     cd や pushd のあとに、同じコマンドの中で続くコマンド（権限チェックは cd 後の作業ディレクトリを追跡せず、相対パスを検証できない）
+#       cd だけのコマンドは対象外。cd 先が作業ディレクトリの外でダイアログが出る場合に、却下と書き直しを繰り返さないため
 #   permissions.blockReadsOutsideWorkingDirectories が有効だと、実行時に決まるパスは検証できずダイアログが出るため
 #   Claude Codeから標準入力でJSONを受け取る。JSONの読み取りにjqを使うので、jqがPATHにあること
 #
@@ -39,15 +42,18 @@ no_single=$(printf '%s\n' "$command" | awk '
 # globの判定用に、ダブルクォートの中身と、globではない $? を取り除く
 no_quote=$(printf '%s' "$no_single" | sed 's/"[^"]*"//g; s/[$]?//g')
 
-case "$no_single" in
-  *'$'[A-Za-z_\{\(]* | *'`'*) ;;
-  *)
-    case "$no_quote" in
-      *'*'* | *'?'*) ;;
-      *) exit 0 ;;
-    esac
-    ;;
-esac
+has_runtime_path() {
+  case "$no_single" in
+    *'$'[A-Za-z_\{\(]* | *'`'*) return 0 ;;
+  esac
+  case "$no_quote" in
+    *'*'* | *'?'*) return 0 ;;
+  esac
+  # cd や pushd の後ろに ; & | が続くか
+  printf '%s\n' "$no_quote" | grep -Eq '(^|[;&|(])[[:space:]]*(cd|pushd)([[:space:]][^;&|]*)?[;&|]'
+}
+
+has_runtime_path || exit 0
 
 printf '%s' "$input" |
   jq -c --arg time "$(date '+%Y-%m-%dT%H:%M:%S%z')" \
@@ -55,12 +61,12 @@ printf '%s' "$input" |
 
 cat <<'EOF'
 {
-  "systemMessage": "deny-runtime-path.sh: 変数展開・コマンド置換・globを含むBashコマンドを却下し、Claudeに書き直しを依頼しました（記録先: ~/.claude/deny-runtime-path.log）",
+  "systemMessage": "deny-runtime-path.sh: 実行時に決まるパスを含むBashコマンドを却下し、Claudeに書き直しを依頼しました（記録先: ~/.claude/deny-runtime-path.log）",
   "hookSpecificOutput": {
     "hookEventName": "PermissionRequest",
     "decision": {
       "behavior": "deny",
-      "message": "コマンドに変数展開やコマンド置換（$VAR、$(...)、バッククォート）、またはglob（* や ?）が含まれていて、実行時に決まるパスを権限チェックで検証できないため却下しました。ファイルの検索や内容の検索はGrepツールやGlobツールを使ってください。Bashで実行する場合は、必要な値やファイル名を先に確認し、パスをリテラルで直接書いたコマンドに書き直して再実行してください。書き直せない場合は、その理由をユーザーに伝えてください。"
+      "message": "コマンドに変数展開やコマンド置換（$VAR、$(...)、バッククォート）、glob（* や ?）、または cd の後に続くコマンドが含まれていて、実行時に決まるパスを権限チェックで検証できないため却下しました。権限チェックは同じコマンドの中で cd した後の作業ディレクトリを追跡しないので、cd の後の相対パスも検証できません。ファイルの検索や内容の検索はGrepツールやGlobツールを使ってください。Bashで実行する場合は、cd を使わずにすべてのパスを絶対パスで書くか、cd だけを別のコマンドとして先に実行してください。必要な値やファイル名は先に確認し、リテラルで直接書いてください。書き直せない場合は、その理由をユーザーに伝えてください。"
     }
   }
 }

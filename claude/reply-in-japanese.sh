@@ -9,8 +9,8 @@
 #   短い英語の応答（「Done.」など）は止めない
 #
 # 最後の応答の取り出し方
-#   入力JSONの last_assistant_message を使う
-#   無い場合は transcript_path のJSON Linesから、テキストを含む最後のassistantメッセージを読む
+#   入力JSONの last_assistant_message を使う。無いときや空のときは、何もせずに終了する
+#   transcript_path は読まない。Stopの時点ではtranscriptに最後の応答が書き込まれているとは限らず、1つ前の応答で判定してしまうため
 #
 # 無限ループの防止
 #   入力JSONの stop_hook_active が true のときは、このhookで止めた後の応答なので、何もせずに終了する
@@ -28,16 +28,7 @@ input=$(cat)
 [ "$(printf '%s' "$input" | jq -r '.stop_hook_active // false')" = "true" ] && exit 0
 
 message=$(printf '%s' "$input" | jq -r '.last_assistant_message // empty')
-if [ -z "$message" ]; then
-  transcript=$(printf '%s' "$input" | jq -r '.transcript_path // empty')
-  [ -f "$transcript" ] || exit 0
-  message=$(jq -rs '
-    [.[] | select(.type == "assistant")
-         | [.message.content[]? | select(.type == "text") | .text] | join("\n")
-         | select(. != "")]
-    | last // empty
-  ' "$transcript")
-fi
+[ -n "$message" ] || exit 0
 
 printf '%s' "$message" |
   jq -Rse --argjson min "$min_length" '

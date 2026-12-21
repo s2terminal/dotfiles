@@ -5,6 +5,10 @@
     "allow": [
       "Bash(whois *)"
     ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr create *)"
+    ],
     "additionalDirectories": [
       "/tmp/claude-1000"
     ],
@@ -16,7 +20,9 @@
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
-      "whois *"
+      "whois *",
+      "git push *",
+      "gh pr create *"
     ],
     "network": {
       "allowedDomains": [

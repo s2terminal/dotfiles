@@ -48,6 +48,8 @@ mode = "symlink"
 # Claude Code
 # Claude Codeが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
 # whoisはTCP 43番ポートを直接使い、sandboxのプロキシを通らないため excludedCommands でsandbox外で実行する。curlで使うRDAPのドメインは allowedDomains で許可する
+# GitHubへのpushとPR作成は、SSH鍵（~/.ssh）とghの認証情報（~/.config/gh）が必要で、sandboxからは読めず github.com への通信も許可していないため、git push と gh pr create だけ excludedCommands でsandbox外で実行する
+#   sandbox外で実行するコマンドを確認なしで通さないよう、permissions.ask にも加えて毎回確認ダイアログを出す
 # Claude Codeは一時ファイルを $TMPDIR（/tmp/claude-<UID>）に置くが、blockReadsOutsideWorkingDirectories で確認ダイアログが出るため additionalDirectories に加える。UIDはホストもコンテナ（container/Containerfile）も1000
 # blockReadsOutsideWorkingDirectories はsandbox内からホームディレクトリも読めなくし、miseで入れたツールが見つからなくなるため、miseの本体・ツール・設定・trust情報を sandbox.filesystem.allowRead で読み取りだけ許可する
 #   additionalDirectories にしないのは、PATHのディレクトリを書き込み可能にすると、sandbox外で実行されるツールを仕込めてしまうため

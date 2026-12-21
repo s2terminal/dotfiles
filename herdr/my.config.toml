@@ -2,6 +2,10 @@
 # 左のバーの「new」ボタンを誤クリックしても、名前の入力欄が開くだけにする（Escで取り消せる）
 prompt_new_workspace_name = true
 # Claudeの利用上限。Claude Codeのstatus lineが保存した値を表示する
+# 表示されないときは、まず ~/.config/herdr/herdr-server.log で「tab bar status command failed」を探す。herdrはコマンドが失敗すると、何も知らせずに欄を空にする
+#   herdr 0.9.5以降はコマンドをログインシェル（sh -l）で実行するため、/etc/profile.d/ に壊れたファイルがあると、スクリプトの前にshが失敗する
+#   例: ChromeOS（Crostini）の /etc/profile.d/cros-motd.sh はbash専用の書き方で、dashでは構文エラー（exit status 2）になる。先頭に `[ -n "$BASH_VERSION" ] || return 0` を足して直す
+#   herdrはmiseで latest を入れているので、更新の直後から表示が消えた場合は ls -la ~/.local/share/mise/installs/herdr/ で更新日時を確かめる
 tab_bar_right = [
   { type = "command", command = "~/.claude/rate-limits.sh", interval_seconds = 10, timeout_seconds = 2 },
 ]

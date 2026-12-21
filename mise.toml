@@ -72,6 +72,11 @@ mode = "symlink"
 source = "claude/deny-runtime-path.sh"
 mode = "symlink"
 
+# Claude CodeのStop hook。日本語を含まない英語の長文で応答したら「日本語でおk」と返す
+[dotfiles."~/.claude/reply-in-japanese.sh"]
+source = "claude/reply-in-japanese.sh"
+mode = "symlink"
+
 # herdr
 # herdrが書き込むファイルなので、リポジトリのキーだけを上書きしてローカルの設定を残す
 [dotfiles."~/.config/herdr/config.toml/s2terminal-dotfiles"]

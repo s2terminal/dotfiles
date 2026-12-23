@@ -22,9 +22,11 @@
 #
 # 却下したときは、動作を検証できるように次の2つを行う
 #   ~/.claude/deny-runtime-path.log に、日時（タイムゾーン付き）、作業ディレクトリ、元のコマンドをJSON Linesで1行ずつ追記する
+#     追記の前に1MiBを超えていたら、deny-runtime-path.log.1 に移してから新しく書き始める。古い .log.1 は上書きするので、ログは合計で約2MiBに収まる
 #   systemMessage で、却下したことをユーザーの画面に表示する（Claudeには渡らない）
 
 log_file="$HOME/.claude/deny-runtime-path.log"
+log_max_bytes=1048576
 
 input=$(cat)
 command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
@@ -54,6 +56,10 @@ has_runtime_path() {
 }
 
 has_runtime_path || exit 0
+
+if [ -f "$log_file" ] && [ "$(wc -c <"$log_file")" -gt "$log_max_bytes" ]; then
+  mv -f "$log_file" "$log_file.1"
+fi
 
 printf '%s' "$input" |
   jq -c --arg time "$(date '+%Y-%m-%dT%H:%M:%S%z')" \

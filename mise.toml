@@ -116,9 +116,9 @@ run = "uvx snyk-agent-scan agent-skills"
 description = "シェルスクリプトをShellCheckで静的解析する"
 run = "git ls-files -z '*.sh' '*.bashrc' | xargs -0 shellcheck"
 
-# 開発用コンテナのイメージをビルドする。ホストのUID/GIDをコンテナのdevユーザーに合わせる
+# 開発用コンテナのイメージをビルドする。ホストのUID/GIDをコンテナのdevユーザーに合わせ、miseもホストと同じバージョンを入れる
 # `mise run container:build` の後ろに書いた引数は podman build に渡される
 [tasks."container:build"]
 description = "開発用コンテナのイメージ s2terminal-container をビルドする"
 dir = "{{ config_root }}"
-run = 'podman build --tag s2terminal-container --file container/Containerfile --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" .'
+run = 'podman build --tag s2terminal-container --file container/Containerfile --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" --build-arg MISE_VERSION="$(mise --version | cut -d" " -f1)" .'

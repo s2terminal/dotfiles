@@ -1,10 +1,15 @@
 # 開発用のサイドカーコンテナ。このリポジトリのdotfilesを適用し、Claude Codeを動かす
 # ビルドコンテキストはリポジトリのルート。`mise run container:build` でビルドする
 # ツールはClaude Codeも含めてmiseで入れ、バージョンとminimum_release_ageをホストと同じ仕組みで管理する
+
+# ホストのmiseと同じバージョン。`mise run container:build` が渡す
+ARG MISE_VERSION
+# mise公式イメージはmiseのバイナリだけが入ったscratchイメージなので、後でバイナリだけを取り込む
+FROM docker.io/jdxcode/mise:${MISE_VERSION} AS mise
+
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
-# mise公式イメージはmiseのバイナリだけが入ったscratchイメージなので、バイナリだけを取り込む
-COPY --from=docker.io/jdxcode/mise:2026.11.14@sha256:7178a0bc7eb30d5090f81237fc0a7830f57e52126b9d8df656e24547437a1e53 /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 
 # miseで管理しないツール（README.mdの「miseで管理しないツール」）と、コンテナで使うコマンド
 # libatomic1はmiseで入れるNode.jsが、bubblewrapとsocatはClaude Codeのsandbox（settings.jsonで有効）が必要とする

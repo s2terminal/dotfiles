@@ -54,6 +54,8 @@ $ mise run container:build
 
 - `mise run container:build` の後ろに書いた引数は `podman build` に渡される
     - 例: `--no-cache` で、ツールを入れ直して最新のバージョンにする
+- コンテナのmiseは、ビルド時のホストのmiseと同じバージョンになる
+    - miseを更新するには、ホストで `mise self-update` を実行してから再ビルドする。バージョンを指定しなければ `minimum_release_age` の7日が適用される
 
 ### アプリケーションへのアタッチ
 1. [container/compose.override.yaml](container/compose.override.yaml) を、アプリケーションの `compose.yaml` と同じディレクトリにコピーする

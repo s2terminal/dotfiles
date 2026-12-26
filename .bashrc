@@ -21,8 +21,8 @@ alias mv='mv --interactive'
 alias rm='rm --interactive'
 alias myfile='s chown --recursive --preserve-root $(id --name --user):$(id --name --group)'
 alias dun='podman run --interactive --tty --rm --volume $(pwd):/app --workdir /app'
-# podmanは .CreatedAt の見出しを用意していないので、値がない見出し行では CREATED AT を表示する
-alias dimages="podman images --format 'table {{truncate .Repository 50}}\t{{.Tag}}\t{{.Size}}\t{{.ID}}\t{{or .CreatedAt \"CREATED AT\"}}'"
+# podmanは .CreatedAt の見出しを用意していないので、値がない見出し行では CREATED を表示する
+alias dimages="podman images --format 'table {{truncate .Repository 50}}\t{{.Tag}}\t{{.Size}}\t{{.ID}}\t{{or .CreatedAt \"CREATED\"}}'"
 alias jstnow='date "+%Y%m%d-%H%M%S"'
 alias aptoutdate='sudo apt update && sudo apt upgrade'
 

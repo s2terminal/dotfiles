@@ -4,6 +4,7 @@ minimum_release_age = "7d"
 write_targets.tools = "~/.config/mise/conf.d/my-mise.toml"
 
 [tools]
+# `podman compose` が外部プロバイダーとして呼び出す
 docker-compose = "latest"
 gh = "latest"
 # herdrのAgent Skillは、インストールしたバイナリに同梱の版を書き出す（minimum_release_ageが効き、バージョンも揃う）

@@ -1,3 +1,9 @@
+[update]
+# herdr.devへの30分ごとの自動通信を止める。herdrの更新はmiseで行う
+version_check = false
+# エージェントの状態の検出ルールを自動で取得・適用させない。ルールはherdr本体の更新で新しくなる
+manifest_check = false
+
 [ui]
 # 左のバーの「new」ボタンを誤クリックしても、名前の入力欄が開くだけにする（Escで取り消せる）
 prompt_new_workspace_name = true

@@ -21,3 +21,15 @@ node = "lts"
 "npm:skills" = "latest"
 uv = "latest"
 
+# ホストのOSとツールをまとめて更新する。どのディレクトリからでも `mise run update` で実行できる
+# ホームディレクトリで実行されるので、プロジェクトのmise.tomlにあるツールは対象外
+# 途中で失敗するか、aptやmiseの確認を断ると、残りのコマンドは実行されない
+# 更新後も残る脆弱性だけを表示するよう、mise audit は最後に実行する
+[tasks.update]
+description = "OSのパッケージ、mise、miseで入れたツールを更新し、脆弱性を確認する"
+run = [
+  "sudo apt update && sudo apt upgrade",
+  "mise self-update",
+  "mise upgrade",
+  "mise audit",
+]

@@ -47,11 +47,12 @@ ENV CLAUDE_CONFIG_DIR=/home/dev/.claude
 ENV DISABLE_AUTOUPDATER=1
 
 COPY --chown=dev:dev . /home/dev/dotfiles
+# 進捗表示でビルドログが流れないよう、MISE_QUIET=1 で実行する。失敗の原因も表示されなくなるので、失敗したときは通常の表示で再実行する
 RUN mkdir -p ~/.config/mise/conf.d \
     && ln -s ~/dotfiles/container/mise.toml ~/.config/mise/conf.d/container.toml \
     && cd ~/dotfiles \
     && mise trust \
-    && mise bootstrap --yes \
+    && { MISE_QUIET=1 mise bootstrap --yes || mise bootstrap --yes; } \
     && echo '. ~/dotfiles/container/.bashrc' >> ~/.bashrc
 
 WORKDIR /workspace

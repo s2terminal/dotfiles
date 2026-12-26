@@ -13,8 +13,9 @@ COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 
 # miseで管理しないツール（README.mdの「miseで管理しないツール」）と、コンテナで使うコマンド
 # libatomic1はmiseで入れるNode.jsが、bubblewrapとsocatはClaude Codeのsandbox（settings.jsonで有効）が必要とする
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends \
+# 進捗表示でビルドログが流れないよう -qq を付ける（--yes を兼ねる）。-qq でもdpkgの出力は残るので /dev/null に捨てる。aptのエラーは標準エラーに出る
+RUN apt-get -qq update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -qq install --no-install-recommends \
         bash-completion \
         bubblewrap \
         ca-certificates \
@@ -29,7 +30,7 @@ RUN apt-get update \
         tmux \
         tree \
         vim \
-        whois \
+        whois >/dev/null \
     && sed -i 's/^# *ja_JP.UTF-8/ja_JP.UTF-8/' /etc/locale.gen \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/*

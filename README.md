@@ -41,6 +41,18 @@ $ mise -C agent-skills/<スキルのディレクトリ名> run eval
 
 skills.sh の残りの監査元であるGen Agent Trust HubとSocketには、スキルを手元でスキャンする公開ツールがない。
 
+## OSとツールの更新
+次のmiseタスクで、OSのパッケージ、mise本体、miseで入れたツールを順に更新し、最後に `mise audit` で脆弱性を確認する。
+[mise/my-mise.toml](mise/my-mise.toml) に定義しているので、どのディレクトリからでも実行できる。
+
+```bash
+$ mise run update
+```
+
+- ホームディレクトリで実行されるので、プロジェクトの `mise.toml` にあるツールは更新も確認もされない。プロジェクトのツールは、プロジェクトのディレクトリで `mise upgrade` と `mise audit` を実行する
+- 途中のコマンドが失敗するか、`apt` や `mise self-update` の確認を断ると、残りのコマンドは実行されない
+- 開発用コンテナでは使えない。`sudo` がなく、最初のコマンドで失敗して何も更新しない。コンテナは再ビルドで更新する
+
 ## 開発用コンテナ
 [container/Containerfile](container/Containerfile) は、このリポジトリのdotfilesを適用してClaude Codeを動かす、自分用の開発コンテナである。
 

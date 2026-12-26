@@ -3,7 +3,7 @@
 export PS1='\[\e[1;94m\]\w \[\e[0m\]\$ '
 export LANG=ja_JP.UTF-8
 export EDITOR=vim
-# Podman+Docker Composeで使うための設定
+# podman composeが呼び出すDocker Composeを、dockerデーモンではなくPodmanのソケットに接続する
 # $UIDはbashの組み込み変数で、id -uと同じ値になる
 export DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock
 # ディレクトリ移動ごとにタブタイトルを「現在のディレクトリ名」に変更
@@ -20,8 +20,9 @@ alias cp='cp --interactive'
 alias mv='mv --interactive'
 alias rm='rm --interactive'
 alias myfile='s chown --recursive --preserve-root $(id --name --user):$(id --name --group)'
-alias dun='docker run --interactive --tty --rm --volume $(pwd):/app --workdir /app'
-alias dimages="docker images --format 'table {{truncate .Repository 50}}\t{{.Tag}}\t{{.Size}}\t{{.ID}}\t{{.CreatedAt}}'"
+alias dun='podman run --interactive --tty --rm --volume $(pwd):/app --workdir /app'
+# podmanは .CreatedAt の見出しを用意していないので、値がない見出し行では CREATED を表示する
+alias dimages="podman images --format 'table {{truncate .Repository 50}}\t{{.Tag}}\t{{.Size}}\t{{.ID}}\t{{or .CreatedAt \"CREATED\"}}'"
 alias jstnow='date "+%Y%m%d-%H%M%S"'
 alias aptoutdate='sudo apt update && sudo apt upgrade'
 
